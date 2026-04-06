@@ -1,0 +1,17 @@
+1. Vì sao thông báo lỗi đăng nhập phải lưu vào Request Scope?
+Request Scope tồn tại trong vòng đời của một request duy nhất.
+Khi người dùng nhập sai tài khoản/mật khẩu, thông báo lỗi chỉ cần hiển thị một lần cho request đó.
+
+Nếu lưu nhầm vào Session Scope, thông báo sẽ tồn tại xuyên suốt phiên làm việc.
+Hậu quả: ngay cả khi người dùng đăng nhập đúng ở lần tiếp theo, thông báo lỗi cũ vẫn hiển thị, gây nhầm lẫn và trải nghiệm không tốt.
+
+2. Vì sao totalViewCount phải lưu vào Application Scope?
+Application Scope dùng chung cho toàn bộ ứng dụng, mọi người dùng đều thấy cùng một bộ đếm.
+
+Nếu lưu vào Session Scope, mỗi nhân viên sẽ có bộ đếm riêng biệt. Ví dụ:
+
+Nhân viên A xem 3 lần → thấy totalViewCount = 3.
+
+Nhân viên B mới đăng nhập → thấy totalViewCount = 0.
+→ Kết quả: mỗi người thấy con số khác nhau, không phản ánh tổng thể hệ thống.
+
